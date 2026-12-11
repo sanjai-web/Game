@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="apple-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="50%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <linearGradient id="apple-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Sleek Squircle App Icon Base -->
+  <rect x="15" y="15" width="170" height="170" rx="46" fill="#0f172a" />
+  
+  <!-- Subtle Internal Radial Aura -->
+  <circle cx="100" cy="100" r="60" fill="url(#apple-grad)" opacity="0.3" filter="url(#glow)" />
+
+  <!-- Geometric Neural Petals (Apple Health / Linear style) -->
+  <g transform="translate(100, 100)">
+    <!-- 4 Interlocking Modern Nodes -->
+    <circle cx="-22" cy="-22" r="28" fill="url(#apple-grad)" opacity="0.85" />
+    <circle cx="22" cy="-22" r="28" fill="#6366f1" opacity="0.85" />
+    <circle cx="22" cy="22" r="28" fill="#10b981" opacity="0.85" />
+    <circle cx="-22" cy="22" r="28" fill="#8b5cf6" opacity="0.85" />
+    
+    <!-- Central Glass Core -->
+    <circle cx="0" cy="0" r="24" fill="#ffffff" opacity="0.95" />
+    <circle cx="0" cy="0" r="10" fill="url(#apple-grad)" />
+  </g>
+</svg>

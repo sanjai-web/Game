@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans text-slate-900 bg-[#f8fafc] dark:bg-[#070b14] dark:text-slate-100 transition-colors duration-300;
+  }
+}
+
+@layer components {
+  /* Apple Box Shadows & Specular Highlights */
+  .shadow-apple {
+    box-shadow: 
+      0 0 0 1px rgba(226, 232, 240, 0.7),
+      0 2px 4px rgba(15, 23, 42, 0.02),
+      0 12px 32px -4px rgba(15, 23, 42, 0.04);
+  }
+
+  .dark .shadow-apple {
+    box-shadow: 
+      0 0 0 1px rgba(30, 41, 59, 0.8),
+      0 2px 4px rgba(0, 0, 0, 0.4),
+      0 16px 36px -4px rgba(0, 0, 0, 0.5);
+  }
+
+  .shadow-apple-hover {
+    box-shadow: 
+      0 0 0 1px rgba(99, 102, 241, 0.4),
+      0 8px 20px -4px rgba(99, 102, 241, 0.12),
+      0 24px 48px -12px rgba(15, 23, 42, 0.08);
+  }
+
+  .shadow-apple-glow {
+    box-shadow: 0 0 50px -10px rgba(99, 102, 241, 0.35);
+  }
+
+  /* Ultra-Crisp Frosted Glassmorphism */
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .dark .glass-panel {
+    background: rgba(13, 19, 33, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  /* Apple Card Style */
+  .apple-card {
+    background-color: #ffffff;
+    border-radius: 2rem;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 
+      0 1px 2px rgba(15, 23, 42, 0.03),
+      0 10px 30px -4px rgba(15, 23, 42, 0.04);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dark .apple-card {
+    background-color: rgba(15, 23, 42, 0.85);
+    border-color: rgba(30, 41, 59, 0.8);
+    box-shadow: 
+      0 1px 2px rgba(0, 0, 0, 0.5),
+      0 16px 36px -4px rgba(0, 0, 0, 0.4);
+  }
+
+  .apple-card-hover:hover {
+    border-color: rgba(165, 180, 252, 0.8);
+    box-shadow: 
+      0 0 0 1px rgba(99, 102, 241, 0.3),
+      0 20px 40px -8px rgba(99, 102, 241, 0.12);
+    transform: translateY(-3px);
+  }
+
+  /* Ambient Mesh Gradients */
+  .bg-mesh {
+    background-image: 
+      radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(139, 92, 246, 0.08) 0px, transparent 50%),
+      radial-gradient(at 50% 50%, rgba(6, 182, 212, 0.04) 0px, transparent 50%);
+  }
+
+  .dark .bg-mesh {
+    background-image: 
+      radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.14) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(139, 92, 246, 0.12) 0px, transparent 50%),
+      radial-gradient(at 50% 50%, rgba(6, 182, 212, 0.06) 0px, transparent 50%);
+  }
+}
+
+/* Accessibility Font Scalers */
+html.font-normal {
+  font-size: 16px;
+}
+html.font-large {
+  font-size: 18.5px;
+}
+html.font-xlarge {
+  font-size: 21px;
+}
+
+/* High Contrast Mode */
+.high-contrast {
+  filter: contrast(1.2);
+}
+
+/* Apple Watch Breathe Animation */
+@keyframes appleBreathe {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+.animate-apple-breathe {
+  animation: appleBreathe 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Shimmer pulse for active chips */
+@keyframes subtleShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-active {
+  background: linear-gradient(90deg, rgba(99,102,241,0.05) 0%, rgba(99,102,241,0.2) 50%, rgba(99,102,241,0.05) 100%);
+  background-size: 200% 100%;
+  animation: subtleShimmer 4s ease-in-out infinite;
+}
+
+/* Custom Minimalist Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
